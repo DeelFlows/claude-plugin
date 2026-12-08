@@ -14,7 +14,7 @@ submission, a publish, an import) needs your explicit yes.
 ## Install
 
 ```bash
-/plugin marketplace add DeelFlows/claude-plugin
+/plugin marketplace add deelflows/claude-plugin
 /plugin install deelflows@deelflows
 ```
 
