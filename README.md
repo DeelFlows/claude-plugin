@@ -21,3 +21,7 @@ Then run `/mcp`, pick **deelflows**, choose **Authenticate**, and run
 
 Full guide, skills and commands: [plugins/deelflows/README.md](plugins/deelflows/README.md).
 Docs: https://deelflows.com/docs/integrations/ai-assistants
+
+## License
+
+MIT — see [LICENSE](LICENSE).

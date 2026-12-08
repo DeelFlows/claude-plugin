@@ -18,5 +18,6 @@
     "real-estate",
     "ecommerce",
     "webhooks"
-  ]
+  ],
+  "license": "MIT"
 }
