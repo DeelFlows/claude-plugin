@@ -1,0 +1,22 @@
+{
+  "name": "deelflows",
+  "version": "0.3.0",
+  "description": "Official DeelFlows plugin for Claude Code: build Meta-ready WhatsApp templates (named merge tags, text/image/video/PDF headers, buttons, carousels, Product cards, language variants), Journeys (waits, local-time and date-relative reminders, event and Segment splits, Deals, webhooks, AI Agent handoff), Segments, Contact imports, the Deal pipeline, Inbox triage and replies, AI Agents with simulation and an eval gate, and CRM integrations and webhooks, through the DeelFlows MCP server.",
+  "author": {
+    "name": "DeelFlows",
+    "url": "https://deelflows.com"
+  },
+  "homepage": "https://deelflows.com/docs/integrations/ai-assistants",
+  "keywords": [
+    "whatsapp",
+    "whatsapp-templates",
+    "marketing-automation",
+    "crm",
+    "inbox",
+    "ai-agents",
+    "mcp",
+    "real-estate",
+    "ecommerce",
+    "webhooks"
+  ]
+}

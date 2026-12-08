@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "deelflows": {
+      "type": "http",
+      "url": "${DEELFLOWS_MCP_URL:-https://mcp.deelflows.com/mcp}",
+      "headers": {
+        "Authorization": "Bearer ${DEELFLOWS_API_KEY}"
+      }
+    }
+  }
+}
