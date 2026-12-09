@@ -2,7 +2,11 @@
   "mcpServers": {
     "deelflows": {
       "type": "http",
-      "url": "https://mcp.deelflows.com/mcp"
+      "url": "https://mcp.deelflows.com/mcp",
+      "oauth": {
+        "clientId": "eVNS6Iqtc2bNmlX5",
+        "callbackPort": 8976
+      }
     }
   }
 }

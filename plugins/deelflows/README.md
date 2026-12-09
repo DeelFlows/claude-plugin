@@ -25,8 +25,9 @@ Update later with `/plugin marketplace update deelflows`.
 ### Interactive: sign in with OAuth (recommended)
 
 1. Run `/mcp`, pick **deelflows** and choose **Authenticate**.
-2. Your browser opens the DeelFlows sign-in (OAuth 2.1 with PKCE; Claude Code
-   finds it automatically).
+2. Your browser opens the DeelFlows sign-in (OAuth 2.1 with PKCE). The plugin
+   ships its own client id, so there is nothing to configure. The sign-in
+   returns to `http://localhost:8976/callback`, so keep port 8976 free.
 3. Pick the **Organization**. That is your Workspace, and the connection stays
    bound to it.
 4. Run `/deelflows:connect` to check the connection and see what is ready.
