@@ -69,7 +69,7 @@ conversation_send_reply {"confirmation_id": "<confirmation_id>", "to_phone_last4
 conversation_draft_template_reply {"conversation_id": "<conversation_id>", "template_id": "<template_id>"}
 ```
 
-Returns `template_name`, `language`, `category`, `header` (`format` TEXT/IMAGE/VIDEO/DOCUMENT/LOCATION, `text`, `media_url`, `filename`), `untrusted_preview_body` (variables filled for this contact), `footer`, `buttons`, `untrusted_cards` (carousel: each card's body, image link, buttons), `to_phone_last4`, `meta_charge` (`free_ad_window` | `free_in_session_window` | `charged`), `cost_note`, `marketing_consent`, `warnings`. Show all of it as one WhatsApp mock-up. Refusals: `details.missing_variables` (set them first; the property must exist in `workspace_get`), or `AudienceNotOptedIn` for a MARKETING template to an opted-out contact.
+Returns `template_name`, `language`, `category`, `header` (`format` TEXT/IMAGE/VIDEO/DOCUMENT/LOCATION, `text`, `media_url`, `filename`), `untrusted_preview_body` (variables filled for this contact), `footer`, `buttons`, `untrusted_cards` (carousel: each card's body, image link, buttons), `to_phone_last4`, `meta_charge` (`free_ad_window` | `charged`), `cost_note`, `marketing_consent`, `warnings`. Show all of it as one WhatsApp mock-up. Refusals: `details.missing_variables` (set them first; the property must exist in `workspace_get`), or `AudienceNotOptedIn` for a MARKETING template to an opted-out contact.
 
 ```json
 subscriber_upsert {"subscribers": [{"phone": "+35799123456", "properties": {"firstName": "Lena"}}]}
