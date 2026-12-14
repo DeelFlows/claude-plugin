@@ -5,8 +5,8 @@ description: Check the DeelFlows connection (sign-in, Workspace, access mode and
 Check the DeelFlows connection and give a short status report. Read-only: create or change nothing.
 
 1. **Sign-in.** Call the `workspace_get` MCP tool.
-   - If the DeelFlows server isn't connected or asks for sign-in, tell the user to run `/mcp`, pick **deelflows** and finish the browser sign-in (OAuth). In that flow they choose the Organization, which fixes the Workspace for this connection.
-   - For headless use (CI, servers), explain the `DEELFLOWS_API_KEY` alternative in the plugin's `.mcp.apikey.example.json`. An API key reads and saves drafts only: it cannot send, submit, publish or import, and it has no Inbox access. Those need an Operator signed in.
+   - If the DeelFlows server isn't connected or asks for sign-in, tell the user to authenticate the **deelflows** MCP connector (in Claude Code, run `/mcp`, pick **deelflows** and finish the browser OAuth sign-in). In that flow they choose the Organization, which fixes the Workspace for this connection.
+   - For headless use (CI, servers), point them to https://www.deelflows.com/docs/integrations/ai-assistants for API-key setup. An API key reads and saves drafts only: it cannot send, submit, publish or import, and it has no Inbox access. Those need an Operator signed in.
 2. **Workspace and access.** From `workspace_get`: the Workspace name and plan, and `assistant_access`: whether it is on, the access mode (Read or Write), and the switches for Inbox read, Inbox reply, Broadcast send, template submission and Journey entry writes. If something the user will need is off, quote `how_to_change`.
 3. **WhatsApp and stores.** Whether a WhatsApp number is connected (display number and business name) and whether `sends_blocked_by_meta_billing` is set; that blocks every send. List connected stores (Shopify, WooCommerce, Salla) if any.
 4. **Inventory** (skip a call that is refused for access or plan, and say so):

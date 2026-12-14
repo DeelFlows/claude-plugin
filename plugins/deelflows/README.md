@@ -1,69 +1,67 @@
 # DeelFlows plugin for Claude
 
-The official DeelFlows plugin for Claude Code. It connects Claude to your
-DeelFlows Workspace through the DeelFlows MCP server
-(`https://mcp.deelflows.com/mcp`) and adds 10 skills and 11 slash commands, so
-you can describe what you need in plain language and Claude builds it:
-WhatsApp templates, Journeys, Segments, Contacts and imports, the Deal
-pipeline, Inbox replies, AI Agents, webhooks and CRM integrations.
+The DeelFlows plugin connects Claude (claude.ai, Cowork, and Claude Code) to
+your DeelFlows Workspace through the DeelFlows MCP server
+(`https://mcp.deelflows.com/mcp`) and adds 10 skills and 11 commands, so you
+can describe what you need in plain language and Claude builds it: WhatsApp
+templates, Journeys, Segments, Contacts and imports, the Deal pipeline, Inbox
+replies, AI Agents, webhooks and CRM integrations.
 
 Claude always shows a preview first. Templates, Journeys and AI Agents are
 saved as drafts; anything that reaches a customer or Meta (a send, a template
-submission, a publish, an import) needs your explicit yes.
+submission, a publish, an import) needs your explicit approval.
 
 ## Install
+
+Install **DeelFlows** from the Claude Directory in claude.ai or Cowork, or in
+Claude Code:
 
 ```bash
 /plugin marketplace add deelflows/claude-plugin
 /plugin install deelflows@deelflows
 ```
 
-Update later with `/plugin marketplace update deelflows`.
+Update later in Claude Code with `/plugin marketplace update deelflows`.
 
 ## Connect
 
-### Interactive: sign in with OAuth (recommended)
-
-1. Run `/mcp`, pick **deelflows** and choose **Authenticate**.
-2. Your browser opens the DeelFlows sign-in (OAuth 2.1 with PKCE). The plugin
-   ships its own client id, so there is nothing to configure. The sign-in
-   returns to `http://localhost:8976/callback`, so keep port 8976 free.
+1. Connect the **DeelFlows** MCP server and choose **Authenticate** (in Claude
+   Code, run `/mcp`, pick **deelflows**, and choose **Authenticate**).
+2. Your browser opens DeelFlows sign-in (OAuth 2.1 with PKCE).
 3. Pick the **Organization**. That is your Workspace, and the connection stays
    bound to it.
-4. Run `/deelflows:connect` to check the connection and see what is ready.
+4. Run `/deelflows:connect` (or ask Claude to check your DeelFlows connection)
+   to verify what is configured.
 
-What Claude may do is set in the dashboard under **Settings → AI Assistants**:
+What Claude may do is controlled in your DeelFlows dashboard under **Settings →
+AI Assistants**:
 
-- **Access mode** per Operator: Off, Read or Write.
-- **Switches**, all off by default: Inbox read, Inbox reply, Broadcast send,
-  template submission, and changing Contacts that running Journeys act on.
-- **Two-step confirmation.** Every send, submission, publish and import is a
-  preview call that returns a `confirmation_id`, then a second call after you
-  approve. Claude cannot message a Contact on its own.
+- **Access mode** per team member: Off, Read, or Write.
+- **Admin switches**, all off by default: Inbox read, Inbox reply, Broadcast
+  send, template submission, and changing Contacts that running Journeys act on.
+- **Two-step confirmation.** Every send, template submission, publish, and CSV
+  import is a preview call returning a `confirmation_id`, followed by a second
+  commit call only after you explicitly approve.
 
-### Headless: API key (CI, servers, scripts)
+For headless or CI API-key setup, see the
+[AI assistants documentation](https://www.deelflows.com/docs/integrations/ai-assistants).
 
-Create a `df_` key in **Settings → API keys**, then:
+## Data
 
-```bash
-export DEELFLOWS_API_KEY=df_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-# optional, e.g. for another server:
-# export DEELFLOWS_MCP_URL=https://mcp.deelflows.com/mcp
-```
-
-Replace the plugin's `.mcp.json` with
-[`.mcp.apikey.example.json`](./.mcp.apikey.example.json), which sends
-`Authorization: Bearer ${DEELFLOWS_API_KEY}`, or add the same server block to
-your project's `.mcp.json`. An API key reads and saves drafts only: it cannot
-send, submit, publish or import, and it has no Inbox access. Keep keys out of
-git and give CI keys an expiry.
+- When you invoke a tool, the plugin sends your request parameters over HTTPS to
+  your connected DeelFlows Workspace via `https://mcp.deelflows.com/mcp` and
+  returns the requested Workspace records to Claude.
+- Inbox conversation text is only accessible if an Organization admin enables
+  Inbox access; customer-written text is returned in clearly marked `untrusted_`
+  fields.
+- The plugin does not store credentials, customer messages, or Workspace records
+  locally. See the [DeelFlows Privacy Policy](https://www.deelflows.com/privacy)
+  for full details on data handling and retention.
 
 ## What you can ask Claude
 
-Each line works as a plain request or after the matching slash command. The
-examples come from a real-estate agency selling pre-sale projects to
-international buyers, and from an online store; the same works for clinics,
-restaurants and agencies.
+Each line works as a plain request or with the matching command. The examples
+cover ecommerce, real estate, clinics, restaurants, and agencies.
 
 ### WhatsApp templates (`/deelflows:create-template`)
 
@@ -83,7 +81,7 @@ submits only after you approve (5 submissions per Workspace per day).
 
 Waits, local-time and date-relative reminders, event and Segment splits, tags,
 user property updates, Deals, webhooks and AI Agent handoff. Claude shows the
-outline and starts nothing until you say so.
+outline and starts nothing until you approve.
 
 - "When a lead comes in from our website form, send a welcome, wait 10 minutes, assign the AI Agent, and create a Deal in New lead."
 - "Remind people 24 hours and 1 hour before their consultation call, in their local time, and follow up no-shows."

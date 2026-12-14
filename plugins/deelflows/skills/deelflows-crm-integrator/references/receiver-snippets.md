@@ -11,8 +11,8 @@ Every receiver must:
    itself idempotent by business key (a replay has a new delivery id).
 6. Treat `test: true` bodies (from `webhook_test`) as a no-op that returns 200.
 
-The secret comes from `webhook_create` or `webhook_rotate_secret`; keep it in
-an environment variable (`DEELFLOWS_WEBHOOK_SECRET`).
+The secret comes from `webhook_create` or `webhook_rotate_secret`; store it in
+your application's secret configuration.
 
 ## Node.js / TypeScript (Express)
 
@@ -21,7 +21,7 @@ import express from "express";
 import crypto from "node:crypto";
 
 const app = express();
-const SECRET = process.env.DEELFLOWS_WEBHOOK_SECRET!;
+const SECRET = "<your-webhook-secret>"; // load from your server secret store
 const TOLERANCE_SECONDS = 300;
 
 function verify(
@@ -73,11 +73,11 @@ Never `await req.json()` before verifying.
 ## Python (FastAPI)
 
 ```python
-import hashlib, hmac, os, time, json
+import hashlib, hmac, time, json
 from fastapi import FastAPI, Request, Response, BackgroundTasks
 
 app = FastAPI()
-SECRET = os.environ["DEELFLOWS_WEBHOOK_SECRET"].encode()
+SECRET = b"<your-webhook-secret>"  # load from your server secret store
 
 def verify(raw: bytes, ts: str | None, sig: str | None) -> bool:
     if not ts or not sig or not sig.startswith("v1="):
@@ -107,7 +107,7 @@ Flask: `raw = request.get_data()` (not `request.json`).
 
 ```php
 <?php
-$secret = getenv('DEELFLOWS_WEBHOOK_SECRET');
+$secret = '<your-webhook-secret>'; // load from your server secret store
 $raw = file_get_contents('php://input');
 $ts = $_SERVER['HTTP_X_DEELFLOWS_TIMESTAMP'] ?? '';
 $sig = $_SERVER['HTTP_X_DEELFLOWS_SIGNATURE'] ?? '';
@@ -134,7 +134,7 @@ CSRF.
 ```bash
 TS=1765188902
 BODY='{"id":"…","event":"contact.created",…}'   # exact bytes received
-printf '%s.%s' "$TS" "$BODY" | openssl dgst -sha256 -hmac "$DEELFLOWS_WEBHOOK_SECRET" -hex
+printf '%s.%s' "$TS" "$BODY" | openssl dgst -sha256 -hmac "<your-webhook-secret>" -hex
 # compare with the part after v1= in X-DeelFlows-Signature
 ```
 
@@ -142,7 +142,7 @@ printf '%s.%s' "$TS" "$BODY" | openssl dgst -sha256 -hmac "$DEELFLOWS_WEBHOOK_SE
 
 ```ts
 const BASE = "https://app.deelflows.com/api/v1";
-const KEY = process.env.DEELFLOWS_API_KEY!;
+const KEY = "<your-api-key>"; // load from your server secret store
 
 async function df(path: string, body: unknown, attempt = 1): Promise<any> {
   const res = await fetch(`${BASE}${path}`, {
@@ -181,10 +181,11 @@ await df("/events", {
 ## Python inbound client
 
 ```python
-import os, time, requests
+import time, requests
 
 BASE = "https://app.deelflows.com/api/v1"
-HEADERS = {"Authorization": f"Bearer {os.environ['DEELFLOWS_API_KEY']}"}
+API_KEY = "<your-api-key>"  # load from your server secret store
+HEADERS = {"Authorization": f"Bearer {API_KEY}"}
 
 def df(path, body, attempt=1):
     r = requests.post(BASE + path, json=body, headers=HEADERS, timeout=15)
