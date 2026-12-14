@@ -45,7 +45,7 @@ Pending ── attempt 1 ── 2xx ──> Succeeded
 Use the exact bytes received (log the raw body once) and the timestamp header.
 
 ```bash
-printf '%s.%s' "<timestamp>" "<raw-body>" | openssl dgst -sha256 -hmac "<your-webhook-secret>" -hex
+printf '%s.%s' "<timestamp>" "<raw-body>" | openssl dgst -sha256 -hmac "YOUR_WEBHOOK_SECRET" -hex
 ```
 
 ```js
@@ -53,7 +53,7 @@ printf '%s.%s' "<timestamp>" "<raw-body>" | openssl dgst -sha256 -hmac "<your-we
 const c = require("crypto");
 console.log(
   c
-    .createHmac("sha256", "<your-webhook-secret>")
+    .createHmac("sha256", "YOUR_WEBHOOK_SECRET")
     .update("<timestamp>.<raw-body>")
     .digest("hex")
 );
@@ -61,7 +61,7 @@ console.log(
 
 ```python
 import hmac, hashlib
-print(hmac.new(b"<your-webhook-secret>", b"<timestamp>.<raw-body>", hashlib.sha256).hexdigest())
+print(hmac.new(b"YOUR_WEBHOOK_SECRET", b"<timestamp>.<raw-body>", hashlib.sha256).hexdigest())
 ```
 
 Compare with the part after `v1=`. Mismatch with the right secret means

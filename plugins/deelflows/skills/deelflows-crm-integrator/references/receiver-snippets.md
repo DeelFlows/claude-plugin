@@ -21,7 +21,7 @@ import express from "express";
 import crypto from "node:crypto";
 
 const app = express();
-const SECRET = "<your-webhook-secret>"; // load from your server secret store
+// YOUR_WEBHOOK_SECRET is a placeholder: wire in your app's stored secret.
 const TOLERANCE_SECONDS = 300;
 
 function verify(
@@ -33,7 +33,7 @@ function verify(
   const age = Math.abs(Date.now() / 1000 - Number(timestamp));
   if (!Number.isFinite(age) || age > TOLERANCE_SECONDS) return false;
   const expected = crypto
-    .createHmac("sha256", SECRET)
+    .createHmac("sha256", "YOUR_WEBHOOK_SECRET")
     .update(`${timestamp}.`)
     .update(rawBody)
     .digest("hex");
@@ -77,7 +77,7 @@ import hashlib, hmac, time, json
 from fastapi import FastAPI, Request, Response, BackgroundTasks
 
 app = FastAPI()
-SECRET = b"<your-webhook-secret>"  # load from your server secret store
+# YOUR_WEBHOOK_SECRET is a placeholder: wire in your app's stored secret.
 
 def verify(raw: bytes, ts: str | None, sig: str | None) -> bool:
     if not ts or not sig or not sig.startswith("v1="):
@@ -87,7 +87,7 @@ def verify(raw: bytes, ts: str | None, sig: str | None) -> bool:
             return False
     except ValueError:
         return False
-    expected = hmac.new(SECRET, ts.encode() + b"." + raw, hashlib.sha256).hexdigest()
+    expected = hmac.new(b"YOUR_WEBHOOK_SECRET", ts.encode() + b"." + raw, hashlib.sha256).hexdigest()
     return hmac.compare_digest(expected, sig[3:])
 
 @app.post("/hooks/deelflows")
@@ -107,20 +107,21 @@ Flask: `raw = request.get_data()` (not `request.json`).
 
 ```php
 <?php
-$secret = '<your-webhook-secret>'; // load from your server secret store
+// YOUR_WEBHOOK_SECRET is a placeholder: wire in your app's stored secret.
+$headers = array_change_key_case(getallheaders(), CASE_LOWER);
 $raw = file_get_contents('php://input');
-$ts = $_SERVER['HTTP_X_DEELFLOWS_TIMESTAMP'] ?? '';
-$sig = $_SERVER['HTTP_X_DEELFLOWS_SIGNATURE'] ?? '';
+$ts = $headers['x-deelflows-timestamp'] ?? '';
+$sig = $headers['x-deelflows-signature'] ?? '';
 
 if (!ctype_digit($ts) || abs(time() - (int)$ts) > 300 || strncmp($sig, 'v1=', 3) !== 0) {
     http_response_code(401); exit('bad signature');
 }
-$expected = hash_hmac('sha256', $ts . '.' . $raw, $secret);
+$expected = hash_hmac('sha256', $ts . '.' . $raw, 'YOUR_WEBHOOK_SECRET');
 if (!hash_equals($expected, substr($sig, 3))) {
     http_response_code(401); exit('bad signature');
 }
 $envelope = json_decode($raw, true);
-$deliveryId = $_SERVER['HTTP_X_DEELFLOWS_DELIVERY'] ?? '';
+$deliveryId = $headers['x-deelflows-delivery'] ?? '';
 // Store $deliveryId with a unique index; enqueue $envelope for a worker.
 http_response_code(200);
 echo 'ok';
