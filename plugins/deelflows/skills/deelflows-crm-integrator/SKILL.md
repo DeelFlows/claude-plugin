@@ -42,7 +42,8 @@ retries.
    secret is shown **once**: tell the Operator to store it in their secret
    manager now. Then `webhook_test { "webhook_id" }` against the deployed
    receiver and read `http_status` / `failure_reason`.
-6. **Write the code** in their stack from `references/receiver-snippets.md`:
+6. **Write the code** in their stack from `references/receiver-snippets.md`
+   (webhooks) and `references/api-client-snippets.md` (API calls):
    raw-body HMAC verification, a 300-second timestamp window, a fast 2xx
    then async processing, idempotency by `X-DeelFlows-Delivery` plus a
    business key, and an outbox for inbound calls.
@@ -86,5 +87,7 @@ retries.
 - `references/api-cheatsheet.md`: REST endpoints, bodies, scopes, webhook
   event catalogue and payload envelope, mapping templates for real estate,
   clinics and ecommerce.
-- `references/receiver-snippets.md`: webhook receivers and inbound clients
-  for Node/TypeScript, Python and PHP.
+- `references/receiver-snippets.md`: webhook receivers for Node/TypeScript,
+  Python and PHP.
+- `references/api-client-snippets.md`: retrying API clients for Node and
+  Python.
