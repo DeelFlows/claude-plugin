@@ -17,6 +17,6 @@ Focus (optional): $ARGUMENTS
    - contact upsert by phone, and events sent once from an outbox;
    - a webhook receiver that verifies `v1=` HMAC-SHA256 over `<timestamp>.<raw body>` within 300 s with a constant-time comparison, answers 2xx fast, and de-duplicates on `X-DeelFlows-Delivery` plus a business key;
    - unit tests, including a signature test vector;
-   - `.env.example` entries for the API key and webhook signing secret (configured per the user's app).
+   - placeholder config entries (`YOUR_API_KEY`, `YOUR_WEBHOOK_SECRET`) wired into the repo's existing secret configuration, never real values.
 6. Run the repo's tests and type-check, and report the results.
 7. Offer to call `webhook_create`. The secret is shown once, so store it right away. Then `webhook_test` against the deployed URL and check `webhook_deliveries`.

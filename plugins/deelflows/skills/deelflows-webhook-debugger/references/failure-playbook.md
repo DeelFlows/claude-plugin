@@ -23,7 +23,7 @@ Pending ── attempt 1 ── 2xx ──> Succeeded
 | Evidence                  | Likely cause                                                      | Fix                                                                                            |
 | ------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `http_status` 401 / 403   | Signature computed over parsed / re-serialised JSON               | Verify over the raw body bytes (`express.raw`, `request.body()` / `get_data()`, `php://input`) |
-| 401 after it used to work | Secret rotated, or the receiver has an old secret                 | Update the receiver's env var; rotate if unsure                                                |
+| 401 after it used to work | Secret rotated, or the receiver has an old secret                 | Update the receiver's stored secret; rotate if unsure                                         |
 | 401 only sometimes        | Clock skew > 300 s, or comparing against the wrong header         | Sync the server clock (NTP); read `X-DeelFlows-Timestamp`                                      |
 | 401 behind a WAF / CDN    | Proxy rewrites or decompresses the body, or blocks the user agent | Bypass body transforms for the route; allowlist the path                                       |
 | 400 / 422                 | Receiver validation expects another shape                         | Envelope is `{ id, event, workspaceId, timestamp, data }`; switch on `event`                   |

@@ -63,7 +63,7 @@ retries.
 - Auth: `Authorization: Bearer df_…`, an API key the Operator creates in
   the dashboard (Settings › API keys) with only the scopes needed
   (`contacts:write`, `events:write`, `deals:write`…). Never paste a key into
-  chat or commit it; use environment variables.
+  chat or commit it; keep it in the app's own secret store.
 - Base URL: `https://app.deelflows.com/api/v1`.
 - Contacts upsert by phone (E.164). Contacts keyed by email only can't be
   matched: collect the phone in the CRM form.

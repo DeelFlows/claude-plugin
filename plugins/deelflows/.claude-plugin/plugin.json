@@ -1,7 +1,7 @@
 {
   "name": "deelflows",
   "displayName": "DeelFlows",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connect Claude to your DeelFlows Workspace to build Meta-ready WhatsApp templates, Journeys, Segments, Contact imports, Deal pipelines, Inbox triage and replies, AI Agents, and CRM webhooks through the DeelFlows MCP server.",
   "author": {
     "name": "DeelFlows",

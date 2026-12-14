@@ -132,9 +132,8 @@ CSRF.
 ## Reproduce a signature by hand (debugging)
 
 ```bash
-TS=1765188902
-BODY='{"id":"…","event":"contact.created",…}'   # exact bytes received
-printf '%s.%s' "$TS" "$BODY" | openssl dgst -sha256 -hmac "<your-webhook-secret>" -hex
+# replace the timestamp and body with the exact values you received
+printf '%s.%s' "1765188902" '{"id":"…","event":"contact.created",…}' | openssl dgst -sha256 -hmac "YOUR_WEBHOOK_SECRET" -hex
 # compare with the part after v1= in X-DeelFlows-Signature
 ```
 
