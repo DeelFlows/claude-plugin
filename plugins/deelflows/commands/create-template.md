@@ -11,3 +11,5 @@ Use the **deelflows-template-studio** skill for: $ARGUMENTS
 4. **Preview.** Show a WhatsApp-style mock-up per language: header, body with samples, footer, buttons, category with its reason, tag → data mapping, and one alternative first line. Adjust with the Operator.
 5. **Save.** `template_save_draft` once per language, with realistic `variable_examples` and one shared `template_group_key`. If `saved` is false, fix every issue (media issues mean a bad link) and save again; then handle `warnings`.
 6. **Submit.** Only after explicit approval of every variant, and after explaining the 5-per-day budget (only submissions Meta receives count), call `template_submit` with the save's `confirmation_id`, its `name` as `template_name`, and `language` and `body` unchanged. Then check `template_list` (`template_id`) for Approved or `rejection_reason`, and say which Journey step or Broadcast will send it.
+
+Before any tool call that sends, submits, publishes, imports, deletes, changes webhooks, or changes a live AI Agent, show what will happen and wait for the user's explicit yes.

@@ -8,10 +8,12 @@ templates, Journeys, Segments, Contacts and imports, the Deal pipeline, Inbox
 replies, AI Agents, webhooks and CRM integrations.
 
 Claude always shows a preview first. Templates, Journeys and AI Agents are
-saved as drafts. Broadcast sends, Inbox replies, template submissions, Journey
-and Flow publishing, and Contact imports need your explicit approval. Other
-changes (AI Agent settings, deletes, webhook changes, product pages) run in one
-call when you ask for them.
+saved as drafts. Claude asks for your explicit "yes" before every tool call
+that sends, submits, publishes, imports, deletes, changes webhooks, or changes
+a live AI Agent, and never takes those actions on its own. On top of that,
+Broadcast sends, Inbox replies, template submissions, Journey and Flow
+publishing, and Contact imports are enforced by the server in two steps: a
+preview, then a commit that only works with the preview's `confirmation_id`.
 
 ## What the server's tools can do
 
@@ -86,7 +88,9 @@ AI Assistants**:
   submissions, Journey and Flow publishing, and CSV imports are a preview call
   returning a `confirmation_id`, followed by a second commit call only after
   you explicitly approve. AI Agent settings, deletes, webhook changes and
-  product pages run in one call; deleting an AI Agent needs its exact name.
+  product pages are one server call, so the plugin's skills require Claude to
+  show the change and get your explicit yes first; deleting an AI Agent also
+  needs its exact name.
 
 For headless or CI API-key setup, see the
 [AI assistants documentation](https://www.deelflows.com/docs/integrations/ai-assistants).

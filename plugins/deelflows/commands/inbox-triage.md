@@ -16,3 +16,5 @@ Use the **deelflows-ai-inbox** skill. Queue or focus: $ARGUMENTS (default: last_
    - AI suggestion: `conversation_suggestions_list`; if `stale`, re-read the thread first
 5. Send only what the Operator confirms with "send": `conversation_send_reply`, `conversation_send_template_reply` or `conversation_suggestion_approve`, echoing the draft's or suggestion's values exactly. Dismiss replaced suggestions with `conversation_suggestion_dismiss`. Apply `conversation_update`, `conversation_note_add`, `subscriber_upsert` (tags) and `conversation_mark_read` as agreed.
 6. Verify by re-reading (`conversation_get` or the queue), then finish with three lines: sent, changed, still needs a human.
+
+Before any tool call that sends, submits, publishes, imports, deletes, changes webhooks, or changes a live AI Agent, show what will happen and wait for the user's explicit yes.

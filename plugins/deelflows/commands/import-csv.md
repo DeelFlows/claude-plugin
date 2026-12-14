@@ -18,3 +18,5 @@ Use the **deelflows-catalog-csv-import** skill to import: $ARGUMENTS
    - Pick a stable `external_key` per row and convert values to the field types.
    - Show the first 5 converted rows, then call `product_bulk_import` in chunks of 200.
 5. Report the created / updated / skipped / failed counts and the failed rows with their reasons, then verify with `subscriber_search { "tag" }` or `product_list`.
+
+Before any tool call that sends, submits, publishes, imports, deletes, changes webhooks, or changes a live AI Agent, show what will happen and wait for the user's explicit yes.

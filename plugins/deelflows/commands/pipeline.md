@@ -13,3 +13,5 @@ Use the **deelflows-contacts-pipeline** skill for: $ARGUMENTS
    - Contact fields: `user_property_create`, where type and options are permanent. Values go in with `subscriber_upsert`; if that returns a confirmation, pass it to `subscriber_apply`.
 4. Read back after each write and summarise what changed.
 5. Opt-in can't be set from here: explain how Contacts opt in, if that's what is being asked.
+
+Before any tool call that sends, submits, publishes, imports, deletes, changes webhooks, or changes a live AI Agent, show what will happen and wait for the user's explicit yes.

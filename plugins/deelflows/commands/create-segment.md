@@ -12,3 +12,5 @@ Use the **deelflows-segments-audiences** skill for: $ARGUMENTS
 5. Sanity-check (0 results, suspiciously large, mostly Not opted in) and fix by re-previewing.
 6. Show size, Opted in / Not opted in, up to 5 masked samples and a proposed name. After a yes, `segment_create { "preview_id", "name", "description" }`, then `segment_list { "segment_id" }` to confirm.
 7. Suggest the Broadcast or Journey that should use it.
+
+Before any tool call that sends, submits, publishes, imports, deletes, changes webhooks, or changes a live AI Agent, show what will happen and wait for the user's explicit yes.

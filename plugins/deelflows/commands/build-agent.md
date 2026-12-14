@@ -16,3 +16,5 @@ Follow the skill's workflow in order and do not skip the gates:
 7. **Hand over**: only when the eval status is `Passed`, tell the Operator to review and publish the draft in the DeelFlows dashboard (there is no publish tool). After launch, watch `agent_activity`.
 
 Never publish, delete or pause an agent, or switch replies to automatic, without the user's explicit go-ahead.
+
+Before any tool call that sends, submits, publishes, imports, deletes, changes webhooks, or changes a live AI Agent, show what will happen and wait for the user's explicit yes.

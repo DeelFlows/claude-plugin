@@ -11,3 +11,5 @@ Use the **deelflows-workflow-architect** skill (with **deelflows-segments-audien
 4. **Build bottom-up**, reading each piece back: `event_define` -> `user_property_create` -> `segment_preview` / `segment_create` (including an Opted-in Segment) -> `template_save_draft` -> `flow_create` (if a Form is needed) -> `journey_save_draft` (show its `outline`, fix its `issues` with the same `journey_id`) or `broadcast_prepare`.
 5. **Confirm before side effects**: `template_submit`, `flow_publish`, `journey_publish` and `broadcast_send` only after the Operator says yes to the preview, passing its `confirmation_id` unchanged. If a send tool is not available on this connection, hand over the dashboard link.
 6. **Build sheet**: every piece (type, name, id, status), Opted-in audience, estimated cost, what waits on Meta review, the Operator's next actions, and when to read `step_stats`.
+
+Before any tool call that sends, submits, publishes, imports, deletes, changes webhooks, or changes a live AI Agent, show what will happen and wait for the user's explicit yes.

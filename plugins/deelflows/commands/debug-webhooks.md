@@ -19,3 +19,5 @@ Use the **deelflows-webhook-debugger** skill. Scope (optional): $ARGUMENTS
 8. Report the root cause, the fix, the test result, the number replayed, and one prevention step.
 
 Never print a full secret except when the Operator asks for the one-time reveal.
+
+Before any tool call that sends, submits, publishes, imports, deletes, changes webhooks, or changes a live AI Agent, show what will happen and wait for the user's explicit yes.

@@ -20,3 +20,5 @@ Focus (optional): $ARGUMENTS
    - placeholder config entries (`YOUR_API_KEY`, `YOUR_WEBHOOK_SECRET`) wired into the repo's existing secret configuration, never real values.
 6. Run the repo's tests and type-check, and report the results.
 7. Offer to call `webhook_create`. The secret is shown once, so store it right away. Then `webhook_test` against the deployed URL and check `webhook_deliveries`.
+
+Before any tool call that sends, submits, publishes, imports, deletes, changes webhooks, or changes a live AI Agent, show what will happen and wait for the user's explicit yes.

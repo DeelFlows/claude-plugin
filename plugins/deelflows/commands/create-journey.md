@@ -12,3 +12,5 @@ Use the **deelflows-journey-architect** skill for: $ARGUMENTS
 5. **Save** with `journey_save_draft`. An error saved nothing: fix the named path and retry. A success saved the draft: show the returned `outline` verbatim, each `issues` entry with its fix, `sends_per_subscriber` and `ready_to_activate`; fix issues by saving again with the same `journey_id`. Read it back with `journey_list`.
 6. **Start only after an explicit yes**: `journey_publish` previews audience, Opt-in split, estimated cost and warnings; confirm with the `confirmation_id`. If `journey_publish` is not in the tool list, give the `dashboard_url` so the Operator starts it there.
 7. **After a week**: read `step_stats` from `journey_list` and suggest one change.
+
+Before any tool call that sends, submits, publishes, imports, deletes, changes webhooks, or changes a live AI Agent, show what will happen and wait for the user's explicit yes.
