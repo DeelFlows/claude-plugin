@@ -11,6 +11,44 @@ Claude always shows a preview first. Templates, Journeys and AI Agents are
 saved as drafts; anything that reaches a customer or Meta (a send, a template
 submission, a publish, an import) needs your explicit approval.
 
+## What the server's tools can do
+
+The DeelFlows MCP server reads and changes data in your Workspace. In plain
+words, its tools can:
+
+- **Send messages to your customers on WhatsApp**: send a Broadcast
+  (`broadcast_send`), send an Inbox reply or template reply
+  (`conversation_send_reply`, `conversation_send_template_reply`), and send an
+  AI Agent's suggested reply (`conversation_suggestion_approve`). Each send
+  first shows a preview and runs only after you approve it. Broadcasts and
+  template messages incur Meta's per-message charges on your WhatsApp
+  Business account.
+- **Send data to Meta and other sites**: submit WhatsApp templates to Meta
+  for review (`template_submit`), record events (`event_track`), send test and
+  replayed webhook deliveries to your own endpoints (`webhook_test`,
+  `webhook_replay`), and fetch a web page you name into an AI Agent's
+  knowledge (`agent_knowledge_import_url`, `agent_knowledge_import_site`).
+- **Publish or switch things on and off**: start or pause Journeys
+  (`journey_publish`, `journey_pause`), publish WhatsApp Flows
+  (`flow_publish`), turn AI Agents on or pause them (`agent_update_settings`,
+  `agent_pause`), and generate a public product page
+  (`product_generate_page`).
+- **Delete records**: delete AI Agents and their knowledge
+  (`agent_delete`, `agent_knowledge_delete`), Deals (`deal_delete`), Catalog
+  products (`product_delete`) and webhook subscriptions (`webhook_delete`).
+- **Change access**: create, update or delete webhook subscriptions that send
+  your Workspace events to an outside URL, and rotate a webhook signing
+  secret (`webhook_rotate_secret`), which stops the old secret working at
+  once.
+- **Create and edit**: Contacts and user properties, Segments, Deals and
+  pipeline stages, Catalogs and products, templates, Journeys, Flows, AI
+  Agents, shortcodes and webhooks.
+
+The server has no payment tools: it cannot buy, charge, or change your plan.
+Sending, Inbox replies, template submission and Inbox reading are each off
+until an organization admin turns them on in Settings › AI assistants, and
+every call is recorded in the Workspace audit log.
+
 ## Install
 
 Install **DeelFlows** from the Claude Directory in claude.ai or Cowork, or in
