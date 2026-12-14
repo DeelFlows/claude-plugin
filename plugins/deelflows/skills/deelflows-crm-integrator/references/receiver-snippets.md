@@ -140,14 +140,15 @@ printf '%s.%s' "1765188902" '{"id":"…","event":"contact.created",…}' | opens
 ## Inbound client (Node, no SDK)
 
 ```ts
+// Replace YOUR_API_KEY with the key from Settings › API keys, loaded from
+// your app's own secret configuration. Never commit a real key.
 const BASE = "https://app.deelflows.com/api/v1";
-const KEY = "<your-api-key>"; // load from your server secret store
 
 async function df(path: string, body: unknown, attempt = 1): Promise<any> {
-  const res = await fetch(`${BASE}${path}`, {
+  const res = await fetch(BASE + path, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${KEY}`,
+      Authorization: "Bearer YOUR_API_KEY",
       "Content-Type": "application/json",
     },
     body: JSON.stringify(body),
@@ -182,9 +183,10 @@ await df("/events", {
 ```python
 import time, requests
 
+# Replace YOUR_API_KEY with the key from Settings › API keys, loaded from
+# your app's own secret configuration. Never commit a real key.
 BASE = "https://app.deelflows.com/api/v1"
-API_KEY = "<your-api-key>"  # load from your server secret store
-HEADERS = {"Authorization": f"Bearer {API_KEY}"}
+HEADERS = {"Authorization": "Bearer YOUR_API_KEY"}
 
 def df(path, body, attempt=1):
     r = requests.post(BASE + path, json=body, headers=HEADERS, timeout=15)
