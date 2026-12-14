@@ -8,8 +8,10 @@ templates, Journeys, Segments, Contacts and imports, the Deal pipeline, Inbox
 replies, AI Agents, webhooks and CRM integrations.
 
 Claude always shows a preview first. Templates, Journeys and AI Agents are
-saved as drafts; anything that reaches a customer or Meta (a send, a template
-submission, a publish, an import) needs your explicit approval.
+saved as drafts. Broadcast sends, Inbox replies, template submissions, Journey
+and Flow publishing, and Contact imports need your explicit approval. Other
+changes (AI Agent settings, deletes, webhook changes, product pages) run in one
+call when you ask for them.
 
 ## What the server's tools can do
 
@@ -30,9 +32,11 @@ words, its tools can:
   knowledge (`agent_knowledge_import_url`, `agent_knowledge_import_site`).
 - **Publish or switch things on and off**: start or pause Journeys
   (`journey_publish`, `journey_pause`), publish WhatsApp Flows
-  (`flow_publish`), turn AI Agents on or pause them (`agent_update_settings`,
-  `agent_pause`), and generate a public product page
-  (`product_generate_page`).
+  (`flow_publish`), pause AI Agents (`agent_pause`), and write a public
+  product page (`product_generate_page`).
+- **Change how a live AI Agent replies** (`agent_update_settings`,
+  `agent_update_draft`), including letting it reply to customers on its own.
+  Turning an AI Agent on is done in the dashboard.
 - **Delete records**: delete AI Agents and their knowledge
   (`agent_delete`, `agent_knowledge_delete`), Deals (`deal_delete`), Catalog
   products (`product_delete`) and webhook subscriptions (`webhook_delete`).
@@ -45,9 +49,9 @@ words, its tools can:
   Agents, shortcodes and webhooks.
 
 The server has no payment tools: it cannot buy, charge, or change your plan.
-Sending, Inbox replies, template submission and Inbox reading are each off
-until an organization admin turns them on in Settings › AI assistants, and
-every call is recorded in the Workspace audit log.
+Organization admins control Broadcast sending, Inbox replies and Inbox reading
+(off by default) and template submission (on by default) in Settings › AI
+assistants, and every call is recorded in the Workspace audit log.
 
 ## Install
 
@@ -75,11 +79,14 @@ What Claude may do is controlled in your DeelFlows dashboard under **Settings �
 AI Assistants**:
 
 - **Access mode** per team member: Off, Read, or Write.
-- **Admin switches**, all off by default: Inbox read, Inbox reply, Broadcast
-  send, template submission, and changing Contacts that running Journeys act on.
-- **Two-step confirmation.** Every send, template submission, publish, and CSV
-  import is a preview call returning a `confirmation_id`, followed by a second
-  commit call only after you explicitly approve.
+- **Admin switches**: Inbox read, Inbox reply, Broadcast send, and changing
+  Contacts that running Journeys act on are off by default; template
+  submission is on by default.
+- **Two-step confirmation.** Broadcast sends, Inbox replies, template
+  submissions, Journey and Flow publishing, and CSV imports are a preview call
+  returning a `confirmation_id`, followed by a second commit call only after
+  you explicitly approve. AI Agent settings, deletes, webhook changes and
+  product pages run in one call; deleting an AI Agent needs its exact name.
 
 For headless or CI API-key setup, see the
 [AI assistants documentation](https://www.deelflows.com/docs/integrations/ai-assistants).
