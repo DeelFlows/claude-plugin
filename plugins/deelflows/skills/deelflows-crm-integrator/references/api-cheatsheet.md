@@ -1,9 +1,8 @@
 # DeelFlows API cheatsheet
 
 Base `https://app.deelflows.com/api/v1`, header
-`Authorization: Bearer YOUR_API_KEY`, JSON bodies. The full OpenAPI
-document is at `/api/v1/openapi.json` (no key needed; the MCP resource
-`deelflows://openapi/v1` has the same). Errors: `{ "error": "<code>", "message": "…" }`;
+`Authorization: Bearer YOUR_API_KEY`, JSON bodies. The full API
+reference is in the public docs at https://www.deelflows.com/docs. Errors: `{ "error": "<code>", "message": "…" }`;
 429 means slow down and retry after `Retry-After`.
 
 ## Inbound endpoints

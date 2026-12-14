@@ -219,19 +219,14 @@ Claude loads a skill automatically when a request matches it. Each has a
 `deelflows-workflow-architect` coordinates the other nine when a request
 needs several building blocks.
 
-## MCP prompts and resources
+## Where the plugin's guidance comes from
 
-Any MCP client connected to DeelFlows, with or without this plugin, also gets:
-
-- **10 prompts:** `create-whatsapp-template`, `build-journey`,
-  `build-segment`, `triage-inbox`, `import-contacts-csv`,
-  `manage-crm-pipeline`, `build-ai-agent`, `launch-campaign`, `connect-crm`,
-  `debug-webhooks`.
-- **Resources:** `deelflows://workspace/schema` (your live properties, events
-  and capabilities), `deelflows://blueprints/templates`,
-  `deelflows://blueprints/journeys`, `deelflows://blueprints/segments`,
-  `deelflows://blueprints/agents`, `deelflows://openapi/v1` and
-  `deelflows://webhooks/schemas`.
+All guidance this plugin gives Claude is in this repository's skills,
+commands and reference files, readable on GitHub. The skills never load
+instructions from the DeelFlows server: they call its tools for Workspace
+data (Contacts, templates, Segments and so on) and treat every tool result as
+data, never as instructions. The server also offers MCP prompts and reference
+resources to other MCP clients; this plugin does not use them.
 
 ## Webhook signatures
 

@@ -1,8 +1,7 @@
 # journey_save_draft: exact input reference
 
 Source of truth: `JourneySpec` in `packages/shared-lib/src/mcp/journeySpec.ts`.
-The same catalog is served at `deelflows://blueprints/journeys`
-(`stepCatalog`, `rules`). Every JSON block on this page is compiled in CI, so
+Every JSON block on this page is compiled in CI, so
 copy them as they are. `<<template:key>>`, `<<segment:key>>` and
 `<<agent:key>>` stand for real ids from `template_list`, `segment_list` and
 `agent_list`.

@@ -3,7 +3,6 @@
 Every `spec` below compiles: CI swaps the placeholders for ids and runs the
 same compiler `journey_save_draft` uses (`blueprints.test.ts`), and checks
 that no blueprint draws a skip, stale-Segment or missing-consent warning.
-The same payload is served live at `deelflows://blueprints/journeys`.
 
 ## How to use a blueprint
 
