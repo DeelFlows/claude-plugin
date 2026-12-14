@@ -12,7 +12,7 @@
       "name": "deelflows",
       "source": "./plugins/deelflows",
       "description": "Connect Claude to your DeelFlows Workspace to build Meta-ready WhatsApp templates, Journeys, Segments, Contact imports, Deal pipelines, Inbox triage and replies, AI Agents, and CRM webhooks through the DeelFlows MCP server.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "homepage": "https://www.deelflows.com/docs/integrations/ai-assistants",
       "keywords": [
         "whatsapp",
