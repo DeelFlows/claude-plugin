@@ -12,7 +12,7 @@ Focus (optional): $ARGUMENTS
 3. Present the mapping table (field → user property, activity → event, stage → stage, direction, system of record) and the consent rule (`subscribed: true` only with recorded WhatsApp consent). Wait for approval.
 4. After approval, create the missing user properties (`user_property_create`) and events (`event_define`).
 5. Scaffold, in the repo's own style, without an SDK package:
-   - a small HTTP client for `https://app.deelflows.com/api/v1` that retries on 429 and 5xx;
+   - a small HTTP client for the DeelFlows Public API (v1) that retries on 429 and 5xx;
    - an E.164 phone normaliser;
    - contact upsert by phone, and events sent once from an outbox;
    - a webhook receiver that verifies `v1=` HMAC-SHA256 over `<timestamp>.<raw body>` within 300 s with a constant-time comparison, answers 2xx fast, and de-duplicates on `X-DeelFlows-Delivery` plus a business key;

@@ -8,7 +8,7 @@ Use the **deelflows-ai-agent-architect** skill for: $ARGUMENTS
 Follow the skill's workflow in order and do not skip the gates:
 
 1. **Interview**: ask only for what is missing (goal event, contact languages, knowledge sources, handover rules and teammate ids, booking or CRM, hours and autonomy), in one message.
-2. **Read the Workspace** (no writes): `workspace_get`, `agent_list`, `agent_get`, `catalog_list`, `flow_list`. Start from the matching playbook in `references/agent-playbooks.md`.
+2. **Read the Workspace** (no writes): `workspace_get`, `agent_list`, `agent_get`, `catalog_list`, `flow_list`. Start from the matching playbook in the skill.
 3. **Draft**: `agent_create` (or `agent_update_draft` for an existing agent) with role, business context, tone, guardrails, `enabled_tools`, `tool_config`, `guardrail_config` and `message_policy`. Fix every error and read every warning the tool returns. Operational settings go through `agent_update_settings`.
 4. **Ground**: `agent_knowledge_import_site`, `agent_knowledge_import_url`, `agent_knowledge_add`, `agent_knowledge_update`; check with `agent_knowledge_test_retrieval` in each contact language.
 5. **Simulate**: `agent_simulate` on realistic messages in every contact language, including edge cases (asks for a person, price negotiation, legal or medical questions, out-of-scope requests). Each simulation is a real model call and needs AI credits left; tool calls are dry runs. Iterate with `draft_overrides` before saving changes.

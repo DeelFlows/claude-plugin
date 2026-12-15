@@ -5,7 +5,7 @@ argument-hint: "<goal, e.g. 'consult-call reminders 24h and 1h before, rebook no
 
 Use the **deelflows-journey-architect** skill for: $ARGUMENTS
 
-1. **Discover** in parallel: `workspace_get` (user properties), `event_list`, `segment_list`, `template_list`, `pipeline_stages_get`, `agent_list`, `journey_list`. Use the blueprints bundled in the deelflows-journey-architect skill (`references/journey-blueprints.md`). Never invent names or ids.
+1. **Discover** in parallel: `workspace_get` (user properties), `event_list`, `segment_list`, `template_list`, `pipeline_stages_get`, `agent_list`, `journey_list`. Start from the matching blueprint in the deelflows-journey-architect skill. Never invent names or ids.
 2. **Ask only what is missing** in one message: goal and window, trigger, who must stop receiving, languages, assets.
 3. **Propose** the Journey from the closest blueprint as a timeline table (when, step, template and category, why). Use only the fields in the skill's `step-types-reference.md`: unknown fields are refused.
 4. **Pre-flight**: events defined; user properties exist; templates Approved or queued for `template_submit`; named-tag templates without `variables`; `header_media` on every media-header send; every MARKETING send behind the Opt-in Segment; exact stage names; a 300 s `wait` before splits on data written in the run; `if_past: "skip"` waits followed directly by their `send_template`.

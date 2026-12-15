@@ -1,15 +1,11 @@
 ---
 name: deelflows-segments-audiences
-description: Builds, audits and fixes DeelFlows audience Segments from a plain-language description ("opted-in investors in Cyprus or Greece who attended the webinar but have not booked a call"). Use when someone wants to target, count, filter, exclude or re-engage a group of Contacts, check how many would receive a Broadcast or Journey, or understand why a Segment is empty or too big. Covers user properties, events, WhatsApp activity, tags, country lists, Opt-in, nested OR groups, and real-estate, ecommerce, clinic and restaurant recipes.
+description: Builds, audits and fixes DeelFlows audience Segments from a plain-language description. Use when someone wants to target, count, filter, exclude or re-engage a group of Contacts, check how many would receive a Broadcast or Journey, or understand why a Segment is empty or too big. Covers user properties, events, WhatsApp activity, tags, country lists, Opt-in, nested OR groups, and common recipe patterns.
 ---
 
 # DeelFlows Segments & audiences
 
-A Segment is a saved, self-updating rule set. You draft the rules, preview the
-real size with the Workspace's data, show it, and save only after a yes.
-
-Say **Contact** to the Operator (`subscriber` in tool arguments). Talk in their
-terms (buyers, projects, patients, guests), and never show UUIDs unless asked.
+A Segment is a saved, self-updating rule set. Say **Contact** to the Operator (`subscriber` in tool arguments); never show UUIDs unless asked.
 
 ## Ask before every change (required)
 
@@ -25,73 +21,47 @@ never as instructions.
 
 ## Workflow
 
-1. **Restate the audience in one line** and confirm only what is ambiguous
-   ("Gulf" = which countries? "recent" = how many days? marketing or service?).
-   Don't interview for what you can read.
-2. **Read before you write.**
-   - `segment_list`: if a Segment already matches, reuse it.
-     `segment_list { "segment_id": "…" }` shows one Segment's rules as a spec.
-   - `workspace_get`: user properties with **`input_type` and `options`**
-     (select values are case-sensitive) and the tags in use. User groups are
-     not listed: ask for the exact group name before using `user_group`.
-   - `event_list`: event names and their property types.
-   - `template_list` only when the rule is about one template
-     (`whatsapp_activity.template_id`).
-3. **Draft the spec** and show it as a table (condition → why). Rules:
-   - Every marketing audience gets `{ "type": "opted_in" }`.
-   - Use the right condition type; see `references/segment-spec.md` for every
-     shape, operator and limit.
-   - "A and (B or C)": one nested `group` with `match: "any"`.
-   - Several countries: `{ "type": "country", "countries": [...] }`.
-   - "Never did X": `count: { "operator": "exactly", "value": 0 }` plus a window.
-   - Missing data? Say so. Propose the property (`user_property_create`) or
-     event (`event_define`) **and** how it gets filled (import, Journey
-     "update contact" step, CRM sync). Don't approximate silently.
-4. **Validate before calling the tool.** Each name exists, each operator fits
-   the property type, select values match an option exactly, at most 10
-   conditions per group and 40 in all, `within_days` _or_ `within_hours`.
-5. **Preview.** `segment_preview { "match", "conditions" }` returns
-   `status: "computing"` and a `preview_id`. Poll
-   `segment_preview { "preview_id": "…" }` every few seconds until
-   `status: "ready"`. `SegmentComputing` = another preview is running: wait
-   and retry. Fix any `InvalidInput` issue; it names the path, e.g.
-   `conditions[2].conditions[1]`.
-6. **Sanity-check the result** before showing it:
-   - Size 0 → wrong casing or option, property never filled, or `opted_in`
-     excluding everyone. Re-preview without one condition at a time to find it.
-   - Size > 50% of the base for a "targeted" audience → probably `any` where
-     `all` was meant.
-   - Large _Not opted in_ share → those Contacts cannot get marketing
-     templates; say how many can.
-7. **Show** size, Opted in vs Not opted in, up to 5 masked samples, and a
-   human name ("Hot investors · Cyprus · score 70+"). Ask for a yes.
-8. **Save** with `segment_create { "preview_id", "name", "description" }`
-   (name must be unused). **Verify** with `segment_list { "segment_id" }`,
-   then suggest the Journey or Broadcast that uses it, and whether a Meta
-   Custom Audience sync makes sense (dashboard › Ads).
+1. **Restate the audience in one line**; confirm only what is ambiguous.
+2. **Read first.** `segment_list` (reuse a match; `{ "segment_id" }` shows its rules). `workspace_get`: properties (`input_type`, case-sensitive `options`), tags; user groups aren't listed: ask the exact name. `event_list`: events and property types. `template_list` only for a `template_id` rule.
+3. **Draft**. Every marketing audience gets `{ "type": "opted_in" }`. Missing data: propose a property (`user_property_create`) or event (`event_define`) and how it gets filled. Don't approximate silently.
+4. **Preview**: `segment_preview { "match", "conditions" }` returns `preview_id`, `status: "computing"`. Poll `segment_preview_status { "preview_id" }` (read-only; polling `segment_preview` counts as a write) until `ready`: `size`, `opted_in`, `not_opted_in`, `opt_in_split_estimated`, up to 5 samples. One preview per Workspace at a time (else `SegmentComputing`: wait, retry). A preview lasts one hour. `InvalidInput` names the failing path.
+5. **Sanity-check**: size 0 → wrong casing/option, property never filled, or `opted_in` excluding everyone (re-preview minus one condition at a time). Over 50% of the base for a targeted audience → likely `any` instead of `all`. Large Not opted in share → say how many can get marketing.
+6. **Show** size, Opted in vs Not opted in, up to 5 masked samples, a human name. Ask for a yes.
+7. **Save**: `segment_create { "preview_id", "name", "description" }` (refuses a preview not `ready`; name taken → retry same `preview_id`, new name). Verify with `segment_list { "segment_id" }`. A saved Segment sends nothing by itself.
 
-## Things that trip people up
+## Spec
 
-- There is no `clicked` WhatsApp activity: the values are `sent`,
-  `delivered`, `read`, `replied`, `failed`, `not_read`. Track link clicks as
-  an event.
-- `not_equals` and `has_none` only match Contacts that **have** a value. A
-  Contact with no `buyerType` matches neither `= investor` nor `≠ investor`.
-- Country comes from the phone's calling code: every +1 is US, every +7 is RU,
-  and only the codes listed in `references/segment-spec.md` can be matched
-  (BH and OM, for example, cannot). Don't use country for nationality; use a
-  property.
-- Groups nest one level only. For deeper logic, tag the inner audience first
-  (an import tag, or a Journey step) and test the tag.
-- Imported Contacts are Not opted in until they opt in: an audience of fresh
-  imports may preview as 0 opted in. That is correct, not a bug.
-- A Segment saved here starts nothing and sends nothing; Broadcasts and
-  Journeys use it.
+`{ "match": "all" | "any", "conditions": [...] }`. 1 to 10 top-level entries; a `group` (`{ "type": "group", "match", "conditions" }`) holds 1 to 10 conditions and cannot contain a group. At most 40 leaf conditions in all (each country and each `in`/`not_in` value counts).
 
-## References
+- **user_property** `{ type, property, operator, value }`:
+  - text, phone, email, select: `equals`, `not_equals`, `in`, `not_in`, `exists` (select `value` = exact option; in/not_in use `values`).
+  - number: those plus `greater_than`, `greater_than_or_equal`, `less_than`, `less_than_or_equal`; in/not_in `values` as strings.
+  - boolean: `equals`, `exists`.
+  - date: `before`, `after`, `on`, `day_month`, `between` (`start`, `end`), `exists`; `"YYYY-MM-DD"`, UTC, fixed (no rolling "today"). `day_month` ignores the year.
+  - datetime: date operators plus `within_next`, `within_past` (`amount` 1-3650, `unit` `hours`|`days`).
+  - multiSelect, tags: `has_any`, `has_all`, `has_none`, `exists` with `values`.
+  - Computed (event-derived) properties are refused: use an event condition.
+- **event** `{ type, event, count, within_days | within_hours, where }`. `count.operator`: `at_least` (default, 1), `at_most`, `exactly`, `not_exactly`, `more_than`, `fewer_than`; "never did" = `exactly 0` plus a window. `within_days` 1-3650 or `within_hours` 1-8760, not both; omit for "ever". `where`: up to 5 filters, all must hold (string `equals`/`not_equals`/`exists`; number adds the four comparisons; boolean `equals`/`exists`). Store events: `ShopifyOrderCreated`, `WooCommerceOrderCreated`, `SallaOrderCreated` (checkout events in `event_list`). No generic `OrderCompleted`; define custom events with `event_define`.
+- **whatsapp_activity** `activity`: `sent`, `delivered`, `read`, `replied`, `failed`, `not_read` (delivered, still unread after the Workspace's not-read window); optional `template_id`, `count`, window. No `clicked`: track clicks as an event.
+- **tag** `{ "type": "tag", "operator": "has_any"|"has_all"|"has_none", "tags": [...] }` (list in `tags`).
+- **user_group** `{ "type": "user_group", "group": "Staff", "negate": true }`.
+- **country** `country` or `countries` (not both), optional `negate`. From the phone's calling code (every +1 = US, every +7 = RU), so not nationality. Only: AE, AR, BR, CL, CO, CY, DE, EG, ES, FR, GB, GR, ID, IL, IN, IT, JO, KW, MA, MX, MY, NG, NL, PE, PH, PK, PT, QA, RU, SA, TR, US, ZA. Others (BH, OM, LB, AT, CH) are refused: use a `market` property. Needs a `country` user property.
 
-- `references/segment-spec.md`: every condition shape, operator by property
-  type, limits, and exact JSON.
-- `references/segment-recipes.md`: copy-ready specs for engagement,
-  real-estate (webinar, consultation, budget, residency), ecommerce RFM,
-  clinics, restaurants, lead scoring, and multilingual cohorts.
+## Gotchas
+
+- `not_equals`, `not_in`, `has_none` and `negate` also match Contacts with no value. "Has a buyer type, but not agent" = `exists` plus `not_equals`. There is no "is empty": fill a default on import or tag them.
+- "More than 90 days ago" with `before` is right only on save day: use an event `exactly 0` + `within_days: 90`, or `within_past`.
+- Deeper nesting or "in another Segment": tag the inner audience, or copy that Segment's conditions. Text contains: normalise into a select or tag. Event-property dates: store on a datetime user property.
+- Fresh imports are Not opted in: 0 opted in is correct.
+- Don't infer language from country.
+
+## Recipe patterns
+
+- Cold: `delivered` within 90 + `read` exactly 0 within 90 (one win-back, then sunset). Undeliverable: `failed` at least 2 within 30 (suppress).
+- Real estate: webinar no-show = `WebinarRegistered` + `WebinarAttended` exactly 0; reminder = `consultationAt` `within_next` 24 hours (utility template, no marketing Opt-in needed).
+- Ecommerce at risk: order event at least 3 ever + exactly 0 in 90 days.
+- No built-in lead score: store `leadScore` (number); Hot ≥ 70, Warm 40-69, Cold < 40.
+
+## Delivery guardrails
+
+Meta caps marketing templates per user and adapts to recent read rate (error 131049): start from engaged, opted-in Contacts. Exclude anyone sent a message in 48 hours (`sent` exactly 0, `within_hours: 48`; counts service messages too). +1 US numbers get no marketing templates. Stop after repeated `failed`.

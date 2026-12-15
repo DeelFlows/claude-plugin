@@ -1,7 +1,7 @@
 {
   "name": "deelflows",
   "displayName": "DeelFlows",
-  "version": "1.0.10",
+  "version": "1.1.0",
   "description": "Connect Claude to your DeelFlows Workspace to build WhatsApp templates, Journeys, Segments, Contact imports, Deal pipelines, Inbox triage, AI Agents and CRM webhooks. Its MCP server can send WhatsApp messages and Broadcasts, submit templates to Meta, publish Journeys, Flows and AI Agents, delete records, and change webhook access, each only after you approve a preview.",
   "author": {
     "name": "DeelFlows",
