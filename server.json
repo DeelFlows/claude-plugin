@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.DeelFlows/deelflows",
+  "title": "DeelFlows",
+  "description": "Manage WhatsApp templates, broadcasts, journeys, Inbox, contacts, deals and AI agents in DeelFlows.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.deelflows.com/docs/integrations/ai-assistants",
+  "icons": [
+    {
+      "src": "https://www.deelflows.com/web-app-manifest-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://www.deelflows.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/DeelFlows/claude-plugin",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.deelflows.com/mcp"
+    }
+  ]
+}
